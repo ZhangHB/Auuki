@@ -612,8 +612,17 @@ class WorkoutName extends DataView {
             prop: 'db:workout',
         };
     }
+    config() {
+        const workout = xf.get()?.workout;
+        const name = workout?.meta?.name;
+
+        if(exists(name)) {
+            this.state = name;
+            this.textContent = name;
+        }
+    }
     getValue(propValue) {
-        return propValue.meta.name;
+        return propValue?.meta?.name ?? '';
     }
 }
 

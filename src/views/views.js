@@ -1,6 +1,8 @@
 import './connection-switch.js';
 import './data-views.js';
 import './theme.js';
+import './workout-info.js';
+import './app-shell.js';
 import './auth-forms.js';
 import './effect-views.js';
 import './editor.js';

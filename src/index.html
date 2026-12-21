@@ -36,7 +36,30 @@
             <page-group prop="page">
                 <compatibility-check></compatibility-check>
                 <div id="home-page" class="page active" page="home">
-                    <div id="home-page-wrapper">
+                    <app-shell id="app-shell" layout="auto">
+                        <template data-template="modern-desktop">
+                            <div class="modern-home" data-layout="desktop">
+                                <div class="modern-home--workout-info">
+                                    <workout-name></workout-name>
+                                    <workout-interval-counter></workout-interval-counter>
+                                    <workout-step-counter></workout-step-counter>
+                                    <workout-step-remaining></workout-step-remaining>
+                                    <workout-total-remaining></workout-total-remaining>
+                                </div>
+                            </div>
+                        </template>
+                        <template data-template="modern-mobile">
+                            <div class="modern-home" data-layout="mobile">
+                                <div class="modern-home--workout-info">
+                                    <workout-name></workout-name>
+                                    <workout-step-counter></workout-step-counter>
+                                    <workout-step-remaining></workout-step-remaining>
+                                    <workout-total-remaining></workout-total-remaining>
+                                </div>
+                            </div>
+                        </template>
+                    </app-shell>
+                    <div id="home-page-wrapper" data-shell-classic>
 
                         <header class="connections-header page-header">
                             <connection-switch for="ble:controllable" id="switch-controllable" class="connection-switch">

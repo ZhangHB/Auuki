@@ -445,6 +445,12 @@ function XF(args = {}) {
         data = proxify(obj);
     }
 
+    // Read the current store state without dispatching events.
+    // Useful for components mounted after the initial state events.
+    function get() {
+        return data;
+    }
+
     function proxify(obj) {
         let handler = {
             set: (target, key, value) => {
@@ -515,6 +521,7 @@ function XF(args = {}) {
 
     return Object.freeze({
         create,
+        get,
         reg,
         sub,
         dispatch,
