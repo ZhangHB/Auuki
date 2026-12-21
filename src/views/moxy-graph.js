@@ -82,7 +82,7 @@ class MoxyGraph extends HTMLElement {
         this.abortController = new AbortController();
         this.signal = { signal: self.abortController.signal };
 
-        this.$cont = document.querySelector('#graph-power') ?? this;
+        this.$cont = this.closest('.graph') ?? this;
         this.$svg  = this.querySelector(this.selectors.svg);
 
         this.width = this.calcWidth();

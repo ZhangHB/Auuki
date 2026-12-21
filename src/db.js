@@ -62,7 +62,8 @@ let db = {
     // Profile
     ftp: models.ftp.default,
     weight: models.weight.default,
-    theme: models.theme.default,
+    colorScheme: models.colorScheme.default,
+    uiTheme: models.uiTheme.default,
     dockMode: models.dockMode.default,
     measurement: models.measurement.default,
     volume: models.volume.default,
@@ -295,13 +296,17 @@ xf.reg('ui:weight-set', (weight, db) => {
     db.weight = models.weight.set(weight);
     models.weight.backup(db.weight);
 });
-xf.reg('ui:theme-switch', (_, db) => {
-    db.theme = models.theme.switch(db.theme);
-    models.theme.backup(db.theme);
+xf.reg('ui:color-scheme-switch', (_, db) => {
+    db.colorScheme = models.colorScheme.switch(db.colorScheme);
+    models.colorScheme.backup(db.colorScheme);
+});
+xf.reg('ui:ui-theme-switch', (_, db) => {
+    db.uiTheme = models.uiTheme.switch(db.uiTheme);
+    models.uiTheme.backup(db.uiTheme);
 });
 
 xf.reg('ui:dock-mode-switch', (_, db) => {
-    db.theme = models.dockMode.switch(db.dockMode);
+    db.dockMode = models.dockMode.switch(db.dockMode);
     models.dockMode.backup(db.dockMode);
 });
 xf.reg('ui:measurement-switch', (_, db) => {
@@ -422,7 +427,9 @@ xf.reg('app:start', async function(_, db) {
 
     db.ftp = models.ftp.set(models.ftp.restore());
     db.weight = models.weight.set(models.weight.restore());
-    db.theme = models.theme.set(models.theme.restore());
+    models.colorScheme.migrate();
+    db.colorScheme = models.colorScheme.set(models.colorScheme.restore());
+    db.uiTheme = models.uiTheme.set(models.uiTheme.restore());
     db.measurement = models.measurement.set(models.measurement.restore());
     db.volume = models.volume.set(models.volume.restore());
     db.dataTileSwitch = models.dataTileSwitch.set(models.dataTileSwitch.restore()),

@@ -114,7 +114,7 @@ class WorkoutGraph extends HTMLElement {
     connectedCallback() {
         const self = this;
         this.dom = {};
-        this.$graphCont = document.querySelector('#graph-workout') ?? this;
+        this.$graphCont = this.closest('.graph') ?? this;
         this.viewPort = this.getViewPort();
         this.abortController = new AbortController();
         this.signal = { signal: self.abortController.signal };

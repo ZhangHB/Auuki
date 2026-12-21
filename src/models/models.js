@@ -195,7 +195,6 @@ class Sources extends Model {
             virtualState: 'power',
             autoPause:    true,
             autoStart:    true,
-            theme:        'DARK',
 
             // data tile settings
             // ['power1s', 'power3s']
@@ -444,7 +443,7 @@ class Weight extends Model {
     }
 }
 
-class Theme extends Model {
+class ColorScheme extends Model {
     postInit(args = {}) {
         const self = this;
         const storageModel = {
@@ -452,9 +451,54 @@ class Theme extends Model {
             fallback: self.defaultValue(),
         };
         self.storage = new args.storage(storageModel);
-        self.values = ['dark', 'light'];
+        self.values = ['dark', 'light', 'auto'];
     }
     defaultValue() { return 'dark'; }
+    defaultIsValid(value) { return this.values.includes(value); }
+    switch(scheme) {
+        const self = this;
+        const index = self.values.indexOf(scheme);
+        if(index === -1) {
+            self.onInvalid(scheme);
+            return self.default;
+        }
+        return self.values[(index + 1) % self.values.length];
+    }
+    // Migrate the legacy `sources.theme` value (DARK/WHITE/AUTO) into
+    // `colorScheme` (dark/light/auto) when no explicit colorScheme is stored.
+    migrate() {
+        const self = this;
+
+        if(window.localStorage.getItem(self.prop) !== null) return;
+
+        try {
+            const raw = window.localStorage.getItem('sources');
+            if(!exists(raw)) return;
+
+            const sources = JSON.parse(raw);
+            const legacy = (sources?.theme ?? '').toLowerCase();
+            const mapped = equals(legacy, 'white') ? 'light' : legacy;
+
+            if(self.isValid(mapped)) {
+                self.backup(mapped);
+            }
+        } catch(e) {
+            console.warn(`colorScheme: migrate: legacy sources.theme not readable`, e);
+        }
+    }
+}
+
+class UiTheme extends Model {
+    postInit(args = {}) {
+        const self = this;
+        const storageModel = {
+            key: self.prop,
+            fallback: self.defaultValue(),
+        };
+        self.storage = new args.storage(storageModel);
+        self.values = ['classic', 'modern'];
+    }
+    defaultValue() { return 'classic'; }
     defaultIsValid(value) { return this.values.includes(value); }
     switch(theme) {
         const self = this;
@@ -1669,7 +1713,8 @@ const page = new Page({prop: 'page'});
 
 const ftp = new FTP({prop: 'ftp', storage: LocalStorageItem});
 const weight = new Weight({prop: 'weight', storage: LocalStorageItem});
-const theme = new Theme({prop: 'theme', storage: LocalStorageItem});
+const colorScheme = new ColorScheme({prop: 'colorScheme', storage: LocalStorageItem});
+const uiTheme = new UiTheme({prop: 'uiTheme', storage: LocalStorageItem});
 const dockMode = new DockMode({prop: 'dockMode', storage: LocalStorageItem});
 const volume = new Volume({prop: 'volume', storage: LocalStorageItem});
 const measurement = new Measurement({prop: 'measurement', storage: LocalStorageItem});
@@ -1724,7 +1769,8 @@ let models = {
     weight,
     dockMode,
     volume,
-    theme,
+    colorScheme,
+    uiTheme,
     measurement,
     dataTileSwitch,
 

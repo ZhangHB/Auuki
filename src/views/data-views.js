@@ -772,9 +772,9 @@ class PowerTargetControl extends DataView {
     setDefaults() {
         this.prop = 'db:powerTarget';
         this.selectors = {
-            input: '#power-target-input',
-            inc:   '#power-target-inc',
-            dec:   '#power-target-dec',
+            input: '.number-input--value',
+            inc:   '.number-input--inc',
+            dec:   '.number-input--dec',
         };
         this.effects = {
             inc: 'power-target-inc',
@@ -785,9 +785,9 @@ class PowerTargetControl extends DataView {
     }
     config() {
         this.setDefaults();
-        this.$input = document.querySelector(this.selectors.input);
-        this.$inc   = document.querySelector(this.selectors.inc);
-        this.$dec   = document.querySelector(this.selectors.dec);
+        this.$input = this.querySelector(this.selectors.input);
+        this.$inc   = this.querySelector(this.selectors.inc);
+        this.$dec   = this.querySelector(this.selectors.dec);
     }
     subs() {
         this.$input.addEventListener('change', this.onChange.bind(this), this.signal);
@@ -818,9 +818,9 @@ class ResistanceTargetControl extends PowerTargetControl {
     setDefaults() {
         this.prop = 'db:resistanceTarget';
         this.selectors = {
-            input: '#resistance-target-input',
-            inc:   '#resistance-target-inc',
-            dec:   '#resistance-target-dec',
+            input: '.number-input--value',
+            inc:   '.number-input--inc',
+            dec:   '.number-input--dec',
         };
         this.effects = {
             inc: 'resistance-target-inc',
@@ -838,9 +838,9 @@ class SlopeTargetControl extends PowerTargetControl {
     setDefaults() {
         this.prop = 'db:slopeTarget';
         this.selectors = {
-            input: '#slope-target-input',
-            inc:   '#slope-target-inc',
-            dec:   '#slope-target-dec',
+            input: '.number-input--value',
+            inc:   '.number-input--inc',
+            dec:   '.number-input--dec',
         };
         this.effects = {
             inc: 'slope-target-inc',
@@ -1237,41 +1237,52 @@ class DataTileSwitchGroup extends SwitchGroup {
         this.effect = 'ui:data-tile-switch-set';
     }
     config() {
-        this.$speed    = document.querySelector('#data-tile--speed');     // tab 0
-        this.$distance = document.querySelector('#data-tile--distance');  // tab 0
-        this.$powerAvg = document.querySelector('#data-tile--power-avg'); // tab 1
-        this.$slope    = document.querySelector('#data-tile--slope');     // tab 1
-        this.$smo2     = document.querySelector('#data-tile--smo2');      // tab 2
-        this.$thb      = document.querySelector('#data-tile--thb');       // tab 2
+        const root = this.closest('.data-tiles') ?? this.parentElement;
+
+        this.$speed    = root.querySelector('[data-tile="speed"]');     // tab 0
+        this.$distance = root.querySelector('[data-tile="distance"]');  // tab 0
+        this.$powerAvg = root.querySelector('[data-tile="power-avg"]'); // tab 1
+        this.$slope    = root.querySelector('[data-tile="slope"]');     // tab 1
+        this.$smo2     = root.querySelector('[data-tile="smo2"]');      // tab 2
+        this.$thb      = root.querySelector('[data-tile="thb"]');       // tab 2
         this.$coreBodyTemperature =
-            document.querySelector('#data-tile--core-body-temperature');  // tab 3
+            root.querySelector('[data-tile="core-body-temperature"]');  // tab 3
         this.$skinTemperature =
-            document.querySelector('#data-tile--skin-temperature');       // tab 3
+            root.querySelector('[data-tile="skin-temperature"]');       // tab 3
 
         this.renderEffect(this.state);
     }
+    setActive(el, active) {
+        if(!exists(el)) return;
+
+        if(active) {
+            el.classList.add('active');
+        } else {
+            el.classList.remove('active');
+        }
+    }
     renderEffect(state) {
         if(equals(state, 0)) {
-            this.$speed.classList.add('active');
-            this.$distance.classList.add('active');
-            this.$slope.classList.add('active');
-            this.$powerAvg.classList.add('active');
+            this.setActive(this.$speed, true);
+            this.setActive(this.$distance, true);
+            this.setActive(this.$slope, true);
+            this.setActive(this.$powerAvg, true);
 
-            this.$smo2.classList.remove('active');
-            this.$thb.classList.remove('active');
-            this.$coreBodyTemperature.classList.remove('active');
-            this.$skinTemperature.classList.remove('active');
+            this.setActive(this.$smo2, false);
+            this.setActive(this.$thb, false);
+            this.setActive(this.$coreBodyTemperature, false);
+            this.setActive(this.$skinTemperature, false);
         }
         if(equals(state, 1)) {
-            this.$smo2.classList.add('active');
-            this.$thb.classList.add('active');
-            this.$coreBodyTemperature.classList.add('active');
-            this.$skinTemperature.classList.add('active');
+            this.setActive(this.$smo2, true);
+            this.setActive(this.$thb, true);
+            this.setActive(this.$coreBodyTemperature, true);
+            this.setActive(this.$skinTemperature, true);
 
-            this.$speed.classList.remove('active');
-            this.$distance.classList.remove('active');
-            this.$powerAvg.classList.remove('active');
-            this.$slope.classList.remove('active');
+            this.setActive(this.$speed, false);
+            this.setActive(this.$distance, false);
+            this.setActive(this.$powerAvg, false);
+            this.setActive(this.$slope, false);
         }
         return;
     }
@@ -1291,39 +1302,39 @@ class NavigationStack extends HTMLElement {
 
         this.tabs = {
             settings: {
-                $view: document.querySelector(`#view--settings`),
-                $link: document.querySelector(`#link--settings`),
+                $view: this.querySelector(`#view--settings`),
+                $link: this.querySelector(`#link--settings`),
                 children: {
                     settings: {
-                        $view: document.querySelector(`#view--settings-settings`),
-                        $link: document.querySelector(`#link--settings-settings`),
+                        $view: this.querySelector(`#view--settings-settings`),
+                        $link: this.querySelector(`#link--settings-settings`),
                     },
                     profile: {
-                        $view: document.querySelector(`#view--settings-profile`),
-                        $link: document.querySelector(`#link--settings-profile`),
+                        $view: this.querySelector(`#view--settings-profile`),
+                        $link: this.querySelector(`#link--settings-profile`),
                     }
                 }
             },
             home: {
-                $view: document.querySelector(`#view--home`),
-                $link: document.querySelector(`#link--home`),
+                $view: this.querySelector(`#view--home`),
+                $link: this.querySelector(`#link--home`),
             },
             workouts: {
-                $view: document.querySelector(`#view--workouts`),
-                $link: document.querySelector(`#view--workouts`),
+                $view: this.querySelector(`#view--workouts`),
+                $link: this.querySelector(`#link--workouts`),
 
                 children: {
                     workouts: {
-                        $view: document.querySelector(`#view--workouts-workouts`),
-                        $link: document.querySelector(`#link--workouts-workouts`),
+                        $view: this.querySelector(`#view--workouts-workouts`),
+                        $link: this.querySelector(`#link--workouts-workouts`),
                     },
                     editor: {
-                        $view: document.querySelector(`#view--workouts-editor`),
-                        $link: document.querySelector(`#link--workouts-editor`),
+                        $view: this.querySelector(`#view--workouts-editor`),
+                        $link: this.querySelector(`#link--workouts-editor`),
                     },
                     report: {
-                        $view: document.querySelector(`#view--workouts-report`),
-                        $link: document.querySelector(`#link--workouts-report`),
+                        $view: this.querySelector(`#view--workouts-report`),
+                        $link: this.querySelector(`#link--workouts-report`),
                     }
                 }
             },
@@ -1379,13 +1390,13 @@ class NavigationStack extends HTMLElement {
         // it means all content should be 'non-active'
         for(let prop in elements) {
             if(!(target === prop)) {
-                elements[prop].$view.classList.remove('active');
-                elements[prop].$link.classList.remove('active');
+                elements[prop].$view?.classList.remove('active');
+                elements[prop].$link?.classList.remove('active');
             }
         }
-        if(target) {
-            elements[target].$view.classList.add('active');
-            elements[target].$link.classList.add('active');
+        if(target && elements[target]) {
+            elements[target].$view?.classList.add('active');
+            elements[target].$link?.classList.add('active');
         }
     }
 }
@@ -1715,42 +1726,6 @@ class AutoStart extends AutoPause {
 }
 
 customElements.define('auto-start', AutoStart);
-
-class Theme extends DataView {
-    postInit() {
-        this.effect  = 'sources';
-        this.state   = { theme: 'DARK' };
-    }
-    getDefaults() {
-        return {
-            prop: 'db:sources',
-            effect: 'sources'
-        };
-    }
-    subs() {
-        xf.sub(`${this.prop}`, this.onUpdate.bind(this), this.signal);
-        this.addEventListener('pointerup', this.onEffect.bind(this), this.signal);
-    }
-    onUpdate(value) {
-        this.state = value.theme;
-        this.render();
-    }
-    onEffect() {
-        if(equals(this.state, 'DARK')) {
-            xf.dispatch(`${this.effect}`, {theme: 'WHITE'});
-        }else if (equals(this.state, 'WHITE')) {
-            xf.dispatch(`${this.effect}`, {theme: 'AUTO'});
-        } else {
-            xf.dispatch(`${this.effect}`, {theme: 'DARK'});
-        }
-    }
-    render() {
-        this.textContent = equals(this.state, 'DARK') ? 'DARK' : equals(this.state, 'WHITE') ? 'WHITE' : 'AUTO';
-        document.body.className =  equals(this.state, 'DARK') ? 'dark-theme' : equals(this.state, 'WHITE') ? 'white-theme' : 'auto-theme';
-    }
-}
-
-customElements.define('theme-layout', Theme);
 
 class DockModeDefault extends DataView {
     postInit() {

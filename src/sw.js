@@ -137,6 +137,7 @@ const resources = [
     'views/moxy-graph.js',
     'views/planned-list.js',
     'views/tabs.js',
+    'views/theme.js',
     'views/views.js',
     'views/watch.js',
     'views/workout-graph-svg.js',

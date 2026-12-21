@@ -20,7 +20,7 @@
         <link rel="manifest" href="./manifest.webmanifest">
     </head>
 
-    <body id="theme" class="dark-theme">
+    <body id="theme" class="dark-theme" data-theme="classic">
         <div class="wrapper">
             <modal-error>
                 <dialog id="dialog--error" class="dialog error">
@@ -51,7 +51,7 @@
                         </header>
 
                         <div class="data-tiles">
-                            <div class="data-tile--small wide" id="data-tile--power-avg">
+                            <div class="data-tile--small wide" id="data-tile--power-avg" data-tile="power-avg">
                                 <z-stack data-key="kcalZStack">
                                     <z-stack-item class="active">
                                         <h2 class="data-tile-small--heading">Power Lap</h2>
@@ -145,12 +145,12 @@
                                 </z-stack>
                             </div>
 
-                            <div class="data-tile--small wide" id="data-tile--speed">
+                            <div class="data-tile--small wide" id="data-tile--speed" data-tile="speed">
                                 <h2 class="data-tile-small--heading">Speed</h2>
                                     <speed-switch id="distance-value"
                                                   class="data-tile-small--value">--</speed-switch>
                             </div>
-                            <div class="data-tile--small wide" id="data-tile--slope">
+                            <div class="data-tile--small wide" id="data-tile--slope" data-tile="slope">
                                 <h2 class="data-tile-small--heading">Slope</h2>
                                 <div class="data-tile-small--value-cont">
                                     <slope-target id=slope-target-value"
@@ -221,7 +221,7 @@
                                 </z-stack>
                             </div>
 
-                            <div class="data-tile--small wide" id="data-tile--distance">
+                            <div class="data-tile--small wide" id="data-tile--distance" data-tile="distance">
                                 <h2 class="data-tile-small--heading">Distance</h2>
                                 <div class="data-tile-small--value-cont">
                                     <distance-value id="distance-value"
@@ -230,7 +230,7 @@
                                 </div>
                             </div>
 
-                            <div class="data-tile--small" id="data-tile--smo2">
+                            <div class="data-tile--small" id="data-tile--smo2" data-tile="smo2">
                                 <h2 class="data-tile-small--heading">SmO2</h2>
                                 <div class="data-tile-small--value-cont">
                                     <smo2-value id="smo2-value"
@@ -238,7 +238,7 @@
                                 </div>
                             </div>
 
-                            <div class="data-tile--small" id="data-tile--thb">
+                            <div class="data-tile--small" id="data-tile--thb" data-tile="thb">
                                 <h2 class="data-tile-small--heading">Thb</h2>
                                 <div class="data-tile-small--value-cont">
                                     <thb-value id="thb-value"
@@ -246,7 +246,7 @@
                                 </div>
                             </div>
 
-                            <div class="data-tile--small" id="data-tile--core-body-temperature">
+                            <div class="data-tile--small" id="data-tile--core-body-temperature" data-tile="core-body-temperature">
                                 <h2 class="data-tile-small--heading">Core</h2>
                                 <div class="data-tile-small--value-cont">
                                     <core-body-temperature-value
@@ -257,7 +257,7 @@
                                 </div>
                             </div>
 
-                            <div class="data-tile--small" id="data-tile--skin-temperature">
+                            <div class="data-tile--small" id="data-tile--skin-temperature" data-tile="skin-temperature">
                                 <h2 class="data-tile-small--heading">Skin</h2>
                                 <div class="data-tile-small--value-cont">
                                     <skin-temperature-value
@@ -1541,10 +1541,19 @@
 
                         <div class="list--row--outer">
                             <div class="list--row--inner option">
-                                <div class="option--name">Theme</div>
-                                <theme-layout class="option--value">
+                                <div class="option--name">Interface</div>
+                                <ui-theme-layout class="option--value">
+                                    CLASSIC
+                                </ui-theme-layout>
+                            </div>
+                        </div>
+
+                        <div class="list--row--outer">
+                            <div class="list--row--inner option">
+                                <div class="option--name">Color Scheme</div>
+                                <color-scheme-layout class="option--value">
                                     DARK
-                                </theme-layout>
+                                </color-scheme-layout>
                             </div>
                         </div>
 
@@ -1587,37 +1596,37 @@
                 <!-- <div class="fixed-bottom--cont"> -->
                 <workout-name id="workout-name">Free ride</workout-name>
                 <watch-control id="watch" class="watch">
-                    <div id="watch-start" class="control--btn">
+                    <div id="watch-start" data-watch="start" class="control--btn">
                         <svg class="control--btn--icon" width="24" height="24">
                             <use href="#icon--play-btn" />
                         </svg>
                     </div>
 
-                    <div id="watch-pause" class="control--btn" >
+                    <div id="watch-pause" data-watch="pause" class="control--btn" >
                         <svg class="control--btn--icon" width="24" height="24">
                             <use href="#icon--pause-btn" />
                         </svg>
                     </div>
 
-                    <div id="watch-back" class="control--btn">
+                    <div id="watch-back" data-watch="back" class="control--btn">
                         <svg class="control--btn--icon" width="24" height="24">
                             <use href="#icon--skip-previous-btn"></use>
                         </svg>
                     </div>
 
-                    <div id="watch-lap" class="control--btn">
+                    <div id="watch-lap" data-watch="lap" class="control--btn">
                         <svg class="control--btn--icon" width="24" height="24">
                             <use href="#icon--watch-btn"></use>
                         </svg>
                     </div>
 
-                    <div id="watch-stop" class="control--btn">
+                    <div id="watch-stop" data-watch="stop" class="control--btn">
                         <svg class="control--btn--icon" width="24" height="24">
                             <use href="#icon--stop-btn"></use>
                         </svg>
                     </div>
 
-                    <div id="activity-save" class="control--btn">
+                    <div id="activity-save" data-watch="save" class="control--btn">
                         <svg class="control--btn--icon" width="24" height="24">
                             <use href="#icon--file"></use>
                         </svg>

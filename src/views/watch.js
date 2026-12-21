@@ -10,13 +10,12 @@ class Watch extends HTMLElement {
         this.signal = { signal: self.abortController.signal };
 
         this.dom = {
-            start:   document.querySelector('#watch-start'),
-            pause:   document.querySelector('#watch-pause'),
-            back:    document.querySelector('#watch-back'),
-            lap:     document.querySelector('#watch-lap'),
-            stop:    document.querySelector('#watch-stop'),
-            save:    document.querySelector('#activity-save'),
-            // workout: document.querySelector('#start-workout'),
+            start:   this.querySelector('[data-watch="start"]'),
+            pause:   this.querySelector('[data-watch="pause"]'),
+            back:    this.querySelector('[data-watch="back"]'),
+            lap:     this.querySelector('[data-watch="lap"]'),
+            stop:    this.querySelector('[data-watch="stop"]'),
+            save:    this.querySelector('[data-watch="save"]'),
         };
 
         this.dom.start.addEventListener('pointerup', this.onStart, this.signal);
