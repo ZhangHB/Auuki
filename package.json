@@ -28,5 +28,8 @@
         "lmdb": false,
         "msgpackr-extract": false,
         "unrs-resolver": false
+    },
+    "overrides": {
+        "@lezer/lr": "1.4.13"
     }
 }
